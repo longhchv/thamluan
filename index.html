@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Phát triển Golf trẻ – Đầu tư cho thế hệ tương lai</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --brown: #102A5C;
+  --choc: #1C1A4F;
+  --choc2: #262363;
+  --gold: #FFC21A;
+  --gold3: #FFD23F;
+  --gold-ink: #1E5BD8;
+  --paper: #FFFFFF;
+  --paper2: #F1ECE0;
+  --card: #FFFFFF;
+  --ink: #102A5C;
+  --soft: #3B4A6B;
+  --line: #DCE6F5;
+  --cream: #F4F1E8;
+  --white: #FFFFFF;
+}
+
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Inter', Arial, sans-serif;
+  font-size: 28px;
+  line-height: 1.4;
+  counter-increment: page;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+h1, h2, h3 { font-family: 'Lora', Georgia, serif; }
+
+/* passport frame */
+.frame {
+  position: absolute; left: 40px; top: 40px; width: 1840px; height: 1000px;
+  box-sizing: border-box; border: 2px solid var(--line); border-radius: 28px;
+}
+.frame-gold { border: 3px solid var(--gold); }
+.frame-in {
+  position: absolute; left: 56px; top: 56px; width: 1808px; height: 968px;
+  box-sizing: border-box; border: 1px solid rgba(249, 199, 79, 0.45); border-radius: 22px;
+}
+
+/* footer */
+.foot {
+  position: absolute; left: 128px; bottom: 64px; width: 1664px;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.foot-l { font-size: 24px; color: var(--soft); letter-spacing: 1px; }
+.pg { font-size: 24px; color: var(--gold-ink); font-weight: 700; letter-spacing: 3px; }
+.pg::after { content: "TRANG " counter(page); }
+.dark .foot-l { color: var(--cream); }
+.dark .pg { color: var(--gold3); }
+
+/* headings */
+.head { display: flex; flex-direction: column; gap: 14px; }
+.eyebrow { font-size: 24px; letter-spacing: 4px; text-transform: uppercase; font-weight: 700; color: var(--gold-ink); }
+.title { font-size: 64px; font-weight: 600; line-height: 1.12; color: var(--brown); }
+.lead { font-size: 28px; line-height: 1.45; color: var(--soft); }
+
+/* dark slides */
+.dark { background: linear-gradient(150deg, #2D8CF0 0%, #1E5BD8 55%, #1747B5 100%); color: var(--cream); }
+.dark .eyebrow { color: var(--gold3); }
+
+/* cover */
+.cover { align-items: center; justify-content: center; text-align: center; gap: 26px; padding: 128px; }
+.org { font-size: 28px; letter-spacing: 10px; font-weight: 600; color: var(--gold3); text-transform: uppercase; }
+.cover-title { font-size: 88px; font-weight: 600; line-height: 1.12; color: var(--white); }
+.cover-sub { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 40px; color: var(--gold3); }
+.rule { width: 220px; height: 3px; background: linear-gradient(90deg, rgba(249, 199, 79, 0), #F9C74F, rgba(249, 199, 79, 0)); }
+.cover-meta { font-size: 24px; letter-spacing: 3px; text-transform: uppercase; color: var(--cream); }
+.cover-who { font-size: 28px; color: var(--cream); }
+.cover-who b { color: var(--white); }
+.mrz {
+  position: absolute; left: 128px; bottom: 84px; width: 1664px;
+  font-family: 'Courier New', monospace; font-size: 24px; letter-spacing: 3px;
+  color: rgba(249, 199, 79, 0.55); text-align: left; line-height: 1.5;
+}
+
+/* fill the column */
+.fill { flex: 1; }
+.mid { justify-content: center; }
+
+/* photo frames: empty until a picture is added */
+.ph { box-sizing: border-box; background: #E8EEF8; border: 2px dashed #8D9BC0; border-radius: 20px; object-fit: cover; flex: none; }
+.ph-dark { background: rgba(255,255,255,.14); border: 4px dashed #FFFFFF; }
+.card.src-row { flex-direction: row; align-items: center; gap: 36px; }
+.src-text { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.narrow { width: 1040px; }
+.photo-pin { position: absolute; left: 1232px; top: 200px; width: 560px; height: 680px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; }
+
+/* cards */
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+.row3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; }
+.card {
+  background: var(--card); border: 2px solid var(--line); border-radius: 24px;
+  padding: 40px 44px; display: flex; flex-direction: column; gap: 16px;
+}
+.card-gold { background: linear-gradient(135deg, #FFFBEF, #FDF0CC); border: 2px solid #EED493; }
+.tag {
+  align-self: flex-start; font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: var(--card); background: var(--gold-ink); padding: 6px 22px; border-radius: 40px;
+}
+.tag-dark { background: var(--choc); }
+.card-title { font-size: 40px; font-weight: 600; line-height: 1.2; color: var(--brown); }
+.card-text { font-size: 28px; line-height: 1.45; color: var(--soft); }
+.card-text b { color: var(--brown); }
+.card-icon { width: 64px; height: 64px; color: var(--gold-ink); }
+.big-num { font-family: 'Lora', Georgia, serif; font-size: 88px; font-weight: 700; line-height: 1; color: var(--gold-ink); }
+
+/* two sources */
+.source-card { padding: 52px 56px; gap: 20px; }
+.source-n { font-family: 'Lora', Georgia, serif; font-size: 88px; font-weight: 700; line-height: 1; color: var(--gold); }
+
+/* stats */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+.stat {
+  background: var(--choc); border-radius: 24px; padding: 48px 28px;
+  display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center;
+}
+.stat-v { font-family: 'Lora', Georgia, serif; font-size: 88px; font-weight: 700; line-height: 1; color: var(--gold3); }
+.stat-l { font-size: 28px; line-height: 1.35; color: var(--cream); }
+.note {
+  background: var(--paper2); border-radius: 20px; padding: 26px 36px;
+  font-size: 28px; line-height: 1.45; color: var(--brown);
+}
+
+/* statement */
+.statement { justify-content: center; gap: 48px; }
+.big { font-family: 'Lora', Georgia, serif; font-size: 88px; font-weight: 600; line-height: 1.15; color: var(--white); }
+.big .hl { color: var(--gold3); }
+.big-sub { font-size: 40px; line-height: 1.4; color: var(--cream); }
+.compare { display: flex; gap: 32px; }
+.cmp {
+  flex: 1; border: 2px solid rgba(249, 199, 79, 0.5); border-radius: 24px; padding: 36px 44px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.cmp-v { font-family: 'Lora', Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1.05; color: var(--gold3); }
+.cmp-l { font-size: 28px; color: var(--cream); }
+.quote-line { font-family: 'Lora', Georgia, serif; font-style: italic; font-size: 40px; line-height: 1.4; color: var(--gold3); border-left: 6px solid var(--gold); padding-left: 36px; }
+
+/* flow steps */
+.flow { display: flex; align-items: stretch; }
+.step {
+  flex: 1; background: var(--choc); border-radius: 24px; padding: 40px 40px;
+  display: flex; flex-direction: column; gap: 14px;
+}
+.step-n { font-size: 24px; letter-spacing: 4px; font-weight: 700; color: var(--gold3); }
+.step-t { font-family: 'Lora', Georgia, serif; font-size: 40px; font-weight: 600; line-height: 1.15; color: var(--white); }
+.step-d { font-size: 28px; line-height: 1.4; color: var(--cream); }
+.arr { flex: none; align-self: center; width: 64px; height: 32px; margin: 0 18px; background: var(--gold); }
+
+/* ladder */
+.ladder { display: flex; align-items: flex-end; gap: 16px; height: 470px; }
+.rung {
+  flex: 1; box-sizing: border-box; background: linear-gradient(180deg, #1C1A4F, #080634);
+  border-radius: 16px 16px 0 0; padding: 26px 18px; display: flex; flex-direction: column; gap: 10px; text-align: center;
+}
+.rung-top { background: linear-gradient(180deg, #B06829, #9A5A22); }
+.rung-t { font-family: 'Lora', Georgia, serif; font-size: 40px; font-weight: 600; line-height: 1.12; color: var(--gold3); }
+.rung-top .rung-t { color: var(--white); }
+.rung-d { font-size: 24px; line-height: 1.3; color: var(--cream); }
+
+/* proposals */
+.props.fill .prop { flex: 1; }
+.props { display: flex; flex-direction: column; gap: 14px; }
+.prop {
+  display: flex; align-items: center; gap: 28px; background: var(--card);
+  border: 2px solid var(--line); border-radius: 20px; padding: 18px 32px;
+}
+.prop-hl { background: linear-gradient(135deg, #FFFBEF, #FDF0CC); border: 3px solid var(--gold); }
+.num {
+  flex: none; width: 64px; height: 64px; border-radius: 32px; background: var(--choc);
+  color: var(--gold3); font-family: 'Lora', Georgia, serif; font-size: 32px; font-weight: 700;
+  text-align: center; line-height: 64px;
+}
+.prop-t { flex: none; width: 560px; font-family: 'Lora', Georgia, serif; font-size: 28px; font-weight: 700; line-height: 1.25; color: var(--brown); }
+.prop-d { flex: 1; font-size: 26px; line-height: 1.4; color: var(--soft); }
+
+/* big-type layouts: few words, big numbers, big pictures */
+.hero { flex: 1; display: grid; grid-template-columns: 1fr 760px; gap: 64px; align-items: center; }
+.hero-text { display: flex; flex-direction: column; gap: 20px; }
+.mega { font-family: 'Lora', Georgia, serif; font-size: 240px; font-weight: 700; line-height: 0.95; color: var(--gold-ink); }
+.mega-l { font-family: 'Lora', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1.12; color: var(--brown); }
+.mega-s { font-size: 40px; line-height: 1.3; color: var(--soft); }
+.mega-s b { color: var(--gold-ink); }
+.dark .mega { color: var(--gold3); }
+.dark .mega-l { color: var(--white); }
+.dark .mega-s { color: var(--cream); }
+.dark .mega-s b { color: var(--gold3); }
+.center { align-items: center; justify-content: center; text-align: center; }
+.pic-stack { display: flex; flex-direction: column; gap: 16px; }
+.pic-label { font-family: 'Lora', Georgia, serif; font-size: 44px; font-weight: 600; color: var(--brown); }
+.trio { flex: 1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 40px; }
+.trio-col { display: flex; flex-direction: column; gap: 18px; }
+.trio-word { font-family: 'Lora', Georgia, serif; font-size: 64px; font-weight: 600; line-height: 1.1; color: var(--brown); }
+.trio-line { font-size: 32px; line-height: 1.3; color: var(--soft); }
+.goal { display: flex; flex-direction: column; gap: 12px; padding: 40px 36px; border-radius: 24px; background: var(--card); border: 2px solid var(--line); }
+.goal-hl { background: #FFC93C; border: none; }
+.goal-n { font-family: 'Lora', Georgia, serif; font-size: 200px; font-weight: 700; line-height: 0.95; color: var(--gold-ink); }
+.goal-l { font-family: 'Lora', Georgia, serif; font-size: 48px; font-weight: 600; line-height: 1.15; color: var(--brown); }
+.goal-s { font-size: 32px; line-height: 1.3; color: var(--soft); }
+.goal-s b { color: var(--gold-ink); }
+
+/* motion: plain rule is the finished look */
+.rise { animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 120ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } }
+.grow { animation: grow 700ms cubic-bezier(0.2, 0.7, 0.2, 1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+@keyframes grow { from { opacity: 0; transform: translateY(60px); } }
+
+/* SNAG-style: blue + white + logo colours (red, yellow, green, sky), thick shapes for LED */
+section { --acc: #1E5BD8; --tint: #E4EEFF; }
+#hai-nguon { --acc: #E53935; --tint: #FDE5E4; }
+#so-lieu { --acc: #1E5BD8; --tint: #E4EEFF; }
+#truong-hoc { --acc: #E53935; --tint: #FDE5E4; }
+#gia-dinh { --acc: #2E9E44; --tint: #E2F4E5; }
+section::before { content: ""; position: absolute; left: 0; top: 0; width: 1920px; height: 26px;
+  background: linear-gradient(90deg, #E53935 0 25%, #FFC21A 25% 50%, #2E9E44 50% 75%, #29B6F6 75% 100%); z-index: 2; }
+section::after { content: ""; position: absolute; left: 0; bottom: 0; width: 1920px; height: 26px; background: #1E5BD8; }
+.dark::after { background: #1747B5; }
+.frame { display: none; }
+.dark .frame-in { display: none; }
+.dark .frame-gold { display: block; border: 4px solid rgba(255,255,255,.55); }
+.dark, .dark .foot-l, .dark .cover-meta, .dark .cover-who, .dark .mega-s, .dark .big-sub { color: #FFFFFF; }
+.dark .org, .dark .eyebrow, .dark .cover-sub, .dark .mega, .dark .mega-s b, .dark .pg { color: #FFD23F; }
+.mrz { color: rgba(255,255,255,.55); }
+.rule { height: 8px; width: 360px; border-radius: 4px; background: linear-gradient(90deg, #E53935 0 25%, #FFC21A 25% 50%, #2E9E44 50% 75%, #29B6F6 75%); }
+section:not(.dark) .eyebrow { color: var(--acc); font-size: 28px; }
+section:not(.dark) .mega, section:not(.dark) .mega-s b { color: var(--acc); }
+section:not(.dark) .ph { background: var(--tint); border: 4px dashed var(--acc); }
+.pg { color: var(--acc); }
+.pic-label { color: var(--acc); }
+.pic-stack .pic-label:nth-of-type(2) { color: #2E9E44; }
+.pic-stack .ph:nth-of-type(2) { background: #E2F4E5; border-color: #2E9E44; }
+.trio-col:nth-child(1) { --acc: #1E5BD8; --tint: #E4EEFF; }
+.trio-col:nth-child(2) { --acc: #E53935; --tint: #FDE5E4; }
+.trio-col:nth-child(3) { --acc: #2E9E44; --tint: #E2F4E5; }
+.trio-col .trio-word { color: var(--acc); }
+.trio-col .ph { background: var(--tint); border-color: var(--acc); }
+.goal { border: none; }
+.goal:nth-child(1) { background: #1E5BD8; }
+.goal-hl { background: #FFC21A; border: none; }
+.goal:nth-child(3) { background: #2E9E44; }
+.goal:nth-child(1) .goal-n, .goal:nth-child(3) .goal-n { color: #FFD23F; }
+.goal:nth-child(1) .goal-l, .goal:nth-child(3) .goal-l, .goal:nth-child(1) .goal-s, .goal:nth-child(3) .goal-s, .goal:nth-child(1) .goal-s b, .goal:nth-child(3) .goal-s b { color: #FFFFFF; }
+.goal-hl .goal-n, .goal-hl .goal-l { color: #102A5C; }
+.goal-hl .goal-s, .goal-hl .goal-s b { color: #102A5C; }
+#dinh-kien .mega { font-size: 280px; }
+/* Luận điểm slide */
+#luan-diem .title { font-size: 60px; }
+#luan-diem .ld-hl { color: #E53935; }
+#luan-diem .ld-n { font-size: 140px; }
+/* Cover: bright, fresh */
+#cover { background: #FFFFFF; }
+#cover .org { color: #1E5BD8; }
+#cover .cover-title { color: #102A5C; }
+#cover .cover-sub { color: #2E9E44; }
+#cover .cover-meta { color: #3B4A6B; }
+#cover .cover-who { color: #3B4A6B; }
+#cover .cover-who b { color: #102A5C; }
+#cover .frame-in { border-color: #DCE6F5; }
+
+html,body{margin:0;height:100%;background:#000;overflow:hidden}
+#stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;counter-reset:page}
+#stage section{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;visibility:hidden}
+#stage section.on{visibility:visible}
+#stage section:not(.on) .rise,#stage section:not(.on) .grow{animation:none}
+#stage p,#stage h1,#stage h2,#stage h3{margin:0}
+#stage aside{display:none}
+#stage img[data-video]{display:block}
+#stage video.vid{background:#000}
+#hud{position:fixed;right:14px;bottom:10px;color:#fff;font:14px Arial,sans-serif;opacity:0;transition:opacity .3s;background:rgba(0,0,0,.45);padding:4px 10px;border-radius:6px;pointer-events:none}
+body:hover #hud{opacity:.8}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="cover" class="dark cover">
+<div class="frame frame-gold"></div>
+<div class="frame-in"></div>
+<p class="org rise" style="--i:0">Hội Golf Thành phố Hà Nội</p>
+<svg class="rise" style="--i:1" aria-label="Huy hiệu: quả bóng golf trên tee, bên dưới là bộ rễ" width="240" height="240" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eg" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="180" y2="180"><stop offset="0" stop-color="#1E5BD8"/><stop offset=".5" stop-color="#2E9E44"/><stop offset="1" stop-color="#1E5BD8"/></linearGradient></defs><g transform="scale(1.2)"><circle cx="100" cy="100" r="94" fill="none" stroke="url(#eg)" stroke-width="2.4"/><circle cx="100" cy="100" r="86" fill="none" stroke="url(#eg)" stroke-width=".8" stroke-dasharray="2 3"/><circle cx="100" cy="100" r="70" fill="none" stroke="url(#eg)" stroke-width="1.2"/><circle cx="100" cy="74" r="19" fill="none" stroke="url(#eg)" stroke-width="2.6"/><g fill="#E53935"><circle cx="93" cy="68" r="1.7"/><circle cx="101" cy="66" r="1.7"/><circle cx="108" cy="70" r="1.7"/><circle cx="93" cy="77" r="1.7"/><circle cx="101" cy="75" r="1.7"/><circle cx="108" cy="79" r="1.7"/><circle cx="99" cy="84" r="1.7"/></g><path d="M88 95 H112 L103 101 V118 H97 V101 Z" fill="url(#eg)"/><line x1="56" y1="120" x2="144" y2="120" stroke="url(#eg)" stroke-width="2"/><g fill="none" stroke="url(#eg)" stroke-width="2.2" stroke-linecap="round"><path d="M100 120 V150"/><path d="M100 126 C92 132 84 134 74 142"/><path d="M100 126 C108 132 116 134 126 142"/><path d="M100 136 C94 142 90 146 86 154"/><path d="M100 136 C106 142 110 146 114 154"/></g></g></svg>
+<h1 class="cover-title rise" style="--i:2">Phát triển Golf trẻ</h1>
+<p class="cover-sub rise" style="--i:3">Đầu tư cho thế hệ tương lai</p>
+<div class="rule"></div>
+<p class="cover-meta">Tham luận · Đại hội Đại biểu Hội Golf TP Hà Nội nhiệm kỳ IV · 12/12/2026</p>
+<p class="cover-who"><b>Vũ Anh Long</b> · Giám đốc Dự án Phát triển Golf trẻ R&amp;A – VGA</p>
+<aside>Kính thưa các đồng chí lãnh đạo, thưa quý vị khách quý, thưa toàn thể Đại hội.</aside>
+</section>
+<section id="hai-nguon">
+<div class="frame"></div>
+<p class="eyebrow">Mở đầu</p>
+<div class="hero">
+<div class="hero-text rise" style="--i:0">
+<p class="mega-l" style="font-size:96px">Thành tích<br>là ngọn.</p>
+<p class="mega-l" style="font-size:96px; color:#E53935">Tham luận này<br>bàn về gốc.</p>
+</div>
+<div class="pic-stack">
+<img class="ph rise" src="assets/ab8b1c14.jpg" style="--i:1; width:760px; height:290px; object-fit:cover; object-position:50% 84%; border:none" alt="Các con Tiểu học Phương Mai học golf trong nhà thể chất" data-crop="1 50% 88.414%">
+<p class="pic-label">01 · Trường học</p>
+<img class="ph rise" src="assets/136de4f6.jpg" style="--i:2; width:760px; height:290px; object-fit:cover; object-position:50% 58%; border:none" alt="Bố mẹ và các con cùng ra sân trong giải SNAG Golf League" data-crop="1 50% 59.747%">
+<p class="pic-label">02 · Gia đình golfer</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Đại hội Hội Golf TP Hà Nội · 12/12/2026</p><p class="pg"></p></div>
+<aside>Báo cáo của Chủ tịch vừa nêu những thành tích rất đáng tự hào: golf trẻ Hà Nội chiếm 2/3 số huy chương quốc gia, có huy chương bạc SEA Games, có Nguyễn Anh Minh trong top 46 bảng xếp hạng golf nghiệp dư thế giới. Đó là phần ngọn. (Chuyển slide khi nói "phần gốc".) Nếu Chủ tịch không nhắc các thành tích này, bỏ câu đầu.</aside>
+</section>
+<section id="luan-diem">
+<div class="frame"></div>
+<div class="head">
+<p class="eyebrow">Luận điểm</p>
+<h2 class="title">Đầu tư cho golf trẻ là con đường <b class="ld-hl">bền vững nhất</b><br>để golf Hà Nội vươn tầm.</h2>
+</div>
+<div class="trio">
+<div class="goal rise" style="--i:1">
+<p class="goal-n ld-n">1</p>
+<p class="goal-l">Trường học</p>
+<p class="goal-s">Khoản đầu tư <b>hiệu quả nhất</b></p>
+</div>
+<div class="goal goal-hl rise" style="--i:2">
+<p class="goal-n ld-n">2</p>
+<p class="goal-l">Gia đình golfer</p>
+<p class="goal-s">Nguồn <b>sẵn có</b> ngay trong Hội</p>
+</div>
+<div class="goal rise" style="--i:3">
+<p class="goal-n ld-n">3</p>
+<p class="goal-l">Nhận lại</p>
+<p class="goal-s">Nhân cách · lan toả · hội nhập</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Đại hội Hội Golf TP Hà Nội · 12/12/2026</p><p class="pg"></p></div>
+<aside>Tham luận của tôi xin nói về phần gốc, với một luận điểm: đầu tư cho golf trẻ là con đường bền vững nhất để golf Hà Nội vươn tầm. Từ thực tế của Dự án Phát triển Golf trẻ R&amp;A – VGA, tôi xin trình bày ba ý: trường học, gia đình golfer, và những gì chúng ta nhận lại.</aside>
+</section>
+<section id="so-lieu">
+<div class="frame"></div>
+<p class="eyebrow">Luận điểm 1 · Trường học là khoản đầu tư hiệu quả nhất</p>
+<div class="hero">
+<div class="hero-text rise" style="--i:0">
+<p class="mega">9.000</p>
+<p class="mega-l" style="transform:translate(0, 3px)">trẻ em trải nghiệm golf</p>
+<p class="mega-s" style="width:830px;box-sizing:border-box"><b>Số đông</b> · ở <b>14 trường học</b>, từ năm 2024</p>
+</div>
+<img class="ph rise" src="assets/e21f7cf5.jpg" alt="Hàng trăm học sinh trải nghiệm SNAG Golf trên sân trường" style="--i:1;width:760px;height:700px;translate:0 4px;object-fit:cover;object-position:60% 50%;border:none">
+</div>
+<div class="foot"><p class="foot-l">Đại hội Hội Golf TP Hà Nội · 12/12/2026</p><p class="pg"></p></div>
+<aside>Thứ nhất, trường học là khoản đầu tư hiệu quả nhất, vì ba lẽ: có số đông, chi phí thấp, và bền vững. Số đông. Gần 9.000 trẻ em, ở 14 trường học. (NGẮT) Đó là con số dự án đã làm được từ năm 2024 đến nay.</aside>
+</section>
+<section id="truong-hoc">
+<div class="frame"></div>
+<p class="eyebrow">Luận điểm 1 · Chi phí thấp, bền vững</p>
+<div class="hero">
+<div class="hero-text rise" style="--i:0">
+<p class="mega">100</p>
+<p class="mega-l">học sinh trong 1 tiết 35 phút</p>
+<p class="mega-s">Vài cây gậy, vài quả bóng.<br>Thầy cô <b>của trường</b> tự dạy.</p>
+</div>
+<img class="ph rise" src="assets/77bb212d.jpg" alt="Tiết golf ở Tiểu học Phương Mai: thầy cô đứng lớp, cả trăm học sinh cùng học" style="--i:1;object-fit:cover;object-position:50% 50%;border:none;width:768.88px;height:659px;translate:-9px 25px;box-sizing:border-box;flex:0 0 auto" data-crop="1 100% 50%">
+</div>
+<div class="foot"><p class="foot-l">Đại hội Hội Golf TP Hà Nội · 12/12/2026</p><p class="pg"></p></div>
+<aside>Chi phí thấp. Chúng tôi không mang huấn luyện viên đến trường mãi, mà đào tạo chính thầy cô thể chất của nhà trường thành Huấn luyện viên Golf Cộng đồng CGI chuẩn The R&amp;A – năm 2026 đã có 96 học viên CGI. Kết quả là: Một tiết 35 phút. Cả trăm học sinh. Chỉ cần vài cây gậy, vài quả bóng. (NGẮT) Bền vững. Ở Tiểu học Tô Vĩnh Diện, hết ngân sách dự án, nhà trường vẫn giữ golf, thầy cô tự đứng lớp. Năm học này, Tiểu học Phương Mai dạy golf cho toàn trường, khoảng 1.600 học sinh, thực hiện Kế hoạch 253 của UBND Thành phố – kế hoạch có ghi rõ "Golf học đường".</aside>
+</section>
+<section id="hinh-anh" class="dark">
+<div class="frame frame-gold"></div>
+<p class="eyebrow">Luận điểm 1 · Một tiết golf ở trường công lập</p>
+<img class="ph ph-dark rise" src="assets/91506580.jpg" data-video="assets/e2176e49.mp4" data-video-sound="on" style="--i:0; width:1308px; height:736px; align-self:center; object-fit:cover; border:none" alt="Video 30 giây: tiết golf ở trường công lập, sân trường và nhà thể chất đông học sinh, các con đánh bóng bay">
+<aside>Video tự chạy khi sang trang, có nhạc nền nhẹ, lặp lại. Nhờ kỹ thuật viên để âm lượng nhỏ hơn giọng nói. Có thể nói đè: "Đây là một tiết golf ở trường công lập – thầy cô của trường đứng lớp, cả trăm học sinh cùng học."</aside>
+</section>
+<section id="dinh-kien" class="dark center">
+<div class="frame frame-gold"></div>
+<p class="eyebrow">Luận điểm 1 · Trường học gỡ định kiến</p>
+<p class="mega rise" style="--i:0">100.000</p>
+<p class="mega-l rise" style="--i:1">người chơi golf cả nước</p>
+<p class="mega-s rise" style="--i:2">Rào cản lớn nhất không phải tiền bạc – mà là <b>định kiến</b>.</p>
+<aside>Và trường học còn là nơi gỡ rào cản lớn nhất của golf Việt Nam – không phải tiền bạc, mà là định kiến. Cả nước mới có hơn 100.000 người chơi golf (NGẮT) – trong khi nhiều nước có hàng triệu. Khi một bạn nhỏ về kể với bố mẹ về buổi học golf vui, về sự trung thực, định kiến ấy bắt đầu được gỡ. Vì vậy, muốn có hàng triệu người chơi, phải bắt đầu từ trường học.</aside>
+</section>
+<section id="gia-dinh">
+<div class="frame"></div>
+<p class="eyebrow">Luận điểm 2 · Gia đình golfer – nguồn sẵn có</p>
+<div class="hero">
+<div class="hero-text rise" style="--i:0">
+<p class="mega" style="font-size:200px">52.000</p>
+<p class="mega-l">golfer · 161 câu lạc bộ</p>
+<p class="mega-s">Làm các con <b>yêu thích</b> trước.</p>
+</div>
+<img class="ph rise" src="assets/f9bf1a00.jpg" alt="Bố mẹ và con cùng ra sân golf" style="--i:1;height:700px;object-fit:cover;object-position:50% 50%;border:none;width:707.95px;box-sizing:border-box" data-crop="1.0005 0% 50%">
+</div>
+<div class="foot"><p class="foot-l">Đại hội Hội Golf TP Hà Nội · 12/12/2026</p><p class="pg"></p></div>
+<aside>Thứ hai, gia đình golfer là nguồn sẵn có ngay trong Hội. Hội có 161 câu lạc bộ với khoảng 52.000 golfer – đó là hàng vạn gia đình đã hiểu golf, đã vượt qua định kiến. Nhưng thực tế, nhiều bố mẹ mê golf mà các con chưa yêu thích hoặc chưa quan tâm. Vì thế, mục tiêu đầu tiên không phải là giỏi, mà là làm cho các con yêu thích golf. Từ yêu thích, các con sẽ cùng bố mẹ ra sân, và golf trở thành sợi dây gắn kết gia đình.</aside>
+</section>
+<section id="suc-manh">
+<div class="frame"></div>
+<div class="head">
+<p class="eyebrow">Luận điểm 3</p>
+<h2 class="title">Đầu tư hôm nay, nhận lại ba điều</h2>
+</div>
+<div class="trio">
+<div class="trio-col rise" style="--i:1">
+<img class="ph" src="assets/e4ad4fd7.jpg" style="width:528px; height:400px; object-fit:cover; object-position:50% 50%; border:none" alt="Các con tự ghi thẻ điểm sau lượt đánh, bố mẹ đứng cạnh">
+<p class="trio-word">Nhân cách</p>
+<p class="trio-line">Tự chấm điểm, trung thực</p>
+</div>
+<div class="trio-col rise" style="--i:2">
+<img class="ph" src="assets/d0116eaf.jpg" style="width:528px; height:400px; object-fit:cover; object-position:50% 50%; border:none" alt="Bố cùng hai con tay trong tay trên sân golf">
+<p class="trio-word">Lan toả</p>
+<p class="trio-line">1 bạn nhỏ = 1 gia đình</p>
+</div>
+<div class="trio-col rise" style="--i:3">
+<img class="ph" src="assets/a338fecc.jpg" alt="Đội tuyển golf Việt Nam giương cờ đỏ sao vàng trên sân quốc tế" style="object-fit:cover;object-position:50% 50%;border:none;width:531px;height:401.71px;box-sizing:border-box;flex:0 0 auto">
+<p class="trio-word">Hội nhập</p>
+<p class="trio-line">Học bổng, thi đấu quốc tế</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Đại hội Hội Golf TP Hà Nội · 12/12/2026</p><p class="pg"></p></div>
+<aside>Thứ ba, đầu tư cho golf trẻ, chúng ta nhận lại ba điều. Nhân cách: golf là môn các con tự chấm điểm, tự ký thẻ điểm của mình; không có trọng tài đứng cạnh, chỉ có sự trung thực. Đó là thành nhân trước khi thành tài. Lan toả: một bạn nhỏ yêu golf về nhà kéo theo cả bố mẹ, anh chị em – mỗi bạn nhỏ là một gia đình biết đến golf. Hội nhập: hồ sơ golfer tích luỹ từ tiểu học giúp các con có lợi thế xin học bổng đại học quốc tế, thi đấu quốc tế, và mang hình ảnh golf Việt Nam ra thế giới.</aside>
+</section>
+<section id="de-xuat">
+<div class="frame"></div>
+<div class="head">
+<p class="eyebrow">Kết luận · Ba đề xuất nhiệm kỳ IV</p>
+<h2 class="title">Ba mục tiêu</h2>
+</div>
+<div class="trio">
+<div class="goal rise" style="--i:1">
+<p class="goal-n">30</p>
+<p class="goal-l">trường công lập</p>
+<p class="goal-s">≈ <b>30.000</b> bạn nhỏ, 30.000 gia đình</p>
+</div>
+<div class="goal goal-hl rise" style="--i:2">
+<p class="goal-n">2</p>
+<p class="goal-l">giải liên trường mỗi năm</p>
+<p class="goal-s"><b>Chứng nhận</b> thay cúp to</p>
+</div>
+<div class="goal rise" style="--i:3">
+<p class="goal-n">20</p>
+<p class="goal-l">câu lạc bộ có nhóm golf trẻ</p>
+<p class="goal-s">Hội chủ trì</p>
+</div>
+</div>
+<div class="foot"><p class="foot-l">Đại hội Hội Golf TP Hà Nội · 12/12/2026</p><p class="pg"></p></div>
+<aside>Như vậy, gốc của golf trẻ là trường học và gia đình; đầu tư vào gốc ấy, chúng ta nhận lại nhân cách, lan toả và hội nhập. Golf học đường cũng nằm trong định hướng chung về phát triển thể thao học đường, nâng cao thể lực và tầm vóc người Việt Nam. Để hiện thực hoá mục tiêu đại chúng hoá golf học đường của nhiệm kỳ IV, chúng tôi kính đề xuất ba việc, với mục tiêu cụ thể. Một: 30 trường công lập trong nhiệm kỳ IV. Kính mong Sở Văn hoá và Thể thao cùng UBND Thành phố làm cầu nối với ngành giáo dục Thủ đô, để Hội nhân rộng mô hình thầy cô thể chất học CGI, đưa golf vào ít nhất 30 trường công lập theo Kế hoạch 253. Mỗi trường trung bình khoảng 1.000 học sinh – tức là khoảng 30.000 bạn nhỏ, 30.000 gia đình được biết đến golf. (NGẮT) Hai: ít nhất 2 giải liên trường mỗi năm – mini 6, 9 hố, giải 3D – làm nấc thang dẫn tới Hanoi Junior Championship. Và xin nhấn mạnh (NÓI CHẬM): đề cao ý nghĩa hơn vật chất. Cúp to, quà nhiều thì các con chỉ đến vì phần thưởng; một tấm chứng nhận ghi vào hồ sơ golfer mới là niềm tự hào lâu dài của các con và gia đình. Ba: 20 câu lạc bộ có nhóm golf trẻ. Hội chủ trì để trong nhiệm kỳ IV, ít nhất 20 trong 161 câu lạc bộ có nhóm golf trẻ và ngày gia đình ra sân.</aside>
+</section>
+<section id="ket" class="dark cover">
+<div class="frame frame-gold"></div>
+<div class="frame-in"></div>
+<svg class="rise" style="--i:0" aria-label="Huy hiệu: quả bóng golf trên tee, bên dưới là bộ rễ" width="180" height="180" viewBox="0 0 180 180" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="eg2" gradientUnits="userSpaceOnUse" x1="20" y1="20" x2="180" y2="180"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".5" stop-color="#FFD23F"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient></defs><g transform="scale(0.9)"><circle cx="100" cy="100" r="94" fill="none" stroke="url(#eg2)" stroke-width="2.4"/><circle cx="100" cy="100" r="70" fill="none" stroke="url(#eg2)" stroke-width="1.2"/><circle cx="100" cy="74" r="19" fill="none" stroke="url(#eg2)" stroke-width="2.6"/><g fill="#FFD23F"><circle cx="93" cy="68" r="1.7"/><circle cx="101" cy="66" r="1.7"/><circle cx="108" cy="70" r="1.7"/><circle cx="93" cy="77" r="1.7"/><circle cx="101" cy="75" r="1.7"/><circle cx="108" cy="79" r="1.7"/><circle cx="99" cy="84" r="1.7"/></g><path d="M88 95 H112 L103 101 V118 H97 V101 Z" fill="url(#eg2)"/><line x1="56" y1="120" x2="144" y2="120" stroke="url(#eg2)" stroke-width="2"/><g fill="none" stroke="url(#eg2)" stroke-width="2.2" stroke-linecap="round"><path d="M100 120 V150"/><path d="M100 126 C92 132 84 134 74 142"/><path d="M100 126 C108 132 116 134 126 142"/><path d="M100 136 C94 142 90 146 86 154"/><path d="M100 136 C106 142 110 146 114 154"/></g></g></svg>
+<h2 class="big rise" style="--i:1">Đầu tư cho golf trẻ hôm nay</h2>
+<p class="mega-l rise" style="--i:2; color:#FFFFFF">là con đường bền vững nhất<br>để golf Hà Nội vươn tầm.</p>
+<div class="rule"></div>
+<p class="org rise" style="--i:4">Xin trân trọng cảm ơn</p>
+<aside>Một dân tộc muốn khoẻ phải bắt đầu từ trẻ em. Một nền thể thao mạnh phải bắt đầu từ trường học – và từ chính mỗi gia đình. Đầu tư cho golf trẻ hôm nay là con đường bền vững nhất để golf Hà Nội vươn tầm. Xin trân trọng cảm ơn các quý vị!</aside>
+</section>
+
+</div>
+<div id="hud">← → chuyển trang · F toàn màn hình</div>
+<script>
+(function(){
+var st=document.getElementById('stage'),S=[].slice.call(st.querySelectorAll(':scope > section')),cur=0;
+S.forEach(function(s){s.querySelectorAll('img[data-video]').forEach(function(im){
+  var v=document.createElement('video');v.className=im.className+' vid';v.setAttribute('style',im.getAttribute('style')||'');
+  v.poster=im.getAttribute('src');v.src=im.getAttribute('data-video').replace(/\/_blob\/([0-9a-f]{8})[0-9a-f]*/,'assets/$1.mp4');
+  v.loop=true;v.playsInline=true;v.preload='auto';v.muted=im.getAttribute('data-video-sound')!=='on';v.setAttribute('aria-label',im.alt||'');
+  im.replaceWith(v);});});
+function fit(){var k=Math.min(innerWidth/1920,innerHeight/1080);st.style.transform='scale('+k+')';st.style.left=(innerWidth-1920*k)/2+'px';st.style.top=(innerHeight-1080*k)/2+'px';}
+addEventListener('resize',fit);fit();
+function show(i){i=Math.max(0,Math.min(S.length-1,i));S.forEach(function(s,j){var on=j===i;
+  if(on&&!s.classList.contains('on')){s.classList.add('on');s.querySelectorAll('video').forEach(function(v){v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){v.muted=true;v.play();});});}
+  else if(!on){s.classList.remove('on');s.querySelectorAll('video').forEach(function(v){v.pause();});}});
+  cur=i;if(history.replaceState)history.replaceState(null,'','#'+(i+1));}
+addEventListener('keydown',function(e){var k=e.key;
+  if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){e.preventDefault();show(cur+1);}
+  else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){e.preventDefault();show(cur-1);}
+  else if(k==='Home')show(0);else if(k==='End')show(S.length-1);
+  else if(k==='f'||k==='F'){if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(function(){});else document.exitFullscreen();}});
+addEventListener('click',function(e){if(e.target.tagName==='VIDEO')return;show(e.clientX<innerWidth/3?cur-1:cur+1);});
+var tx=null;addEventListener('touchstart',function(e){tx=e.touches[0].clientX;},{passive:true});
+addEventListener('touchend',function(e){if(tx===null)return;var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>40)show(dx<0?cur+1:cur-1);tx=null;});
+var h=parseInt(location.hash.slice(1),10);show(h>0?h-1:0);
+})();
+</script>
+</body>
+</html>
